@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* MADS Creations — Dark Luxury Palette (OKLCH raw L C H) */
+    --background: 0.08 0 0;
+    --foreground: 0.96 0.005 80;
+    --card: 0.11 0 0;
+    --card-foreground: 0.96 0.005 80;
+    --popover: 0.11 0 0;
+    --popover-foreground: 0.96 0.005 80;
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.08 0 0;
+    --secondary: 0.18 0 0;
+    --secondary-foreground: 0.96 0.005 80;
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.55 0.005 80;
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.08 0 0;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.96 0.005 80;
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.72 0.12 75;
+    --radius: 0px;
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.55 0.005 80;
+    --chart-3: 0.35 0 0;
+    --chart-4: 0.85 0.07 75;
+    --chart-5: 0.96 0.005 80;
+    --sidebar: 0.09 0 0;
+    --sidebar-foreground: 0.96 0.005 80;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.96 0.005 80;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.72 0.12 75;
+
+    /* Custom tokens */
+    --gold: oklch(0.72 0.12 75);
+    --gold-light: oklch(0.85 0.07 75);
+    --gold-dim: oklch(0.55 0.08 75);
+    --surface: oklch(0.11 0 0);
+    --surface-elevated: oklch(0.14 0 0);
+    --text-muted: oklch(0.55 0.005 80);
+    --text-secondary: oklch(0.65 0.004 80);
+  }
+
+  * {
+    border-color: oklch(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+    font-family: 'Jost', 'General Sans', sans-serif;
+    font-weight: 300;
+    /* Fix 1 (P1): Generous line-height with comfortable base size */
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    /* Fix 1 (P1): Tighter leading — luxury editorial type packs dense */
+    line-height: 0.92;
+  }
+
+  p {
+    /* Fix 1 (P1): Body paragraphs breathe with slightly looser leading */
+    line-height: 1.85;
+  }
+
+  ::selection {
+    background-color: oklch(0.72 0.12 75 / 0.3);
+    color: oklch(0.96 0.005 80);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.30 0 0);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.72 0.12 75);
+  }
+}
+
+@layer components {
+  .label-caps {
+    @apply font-[Jost] text-[10px] font-medium uppercase tracking-[0.35em];
+    color: var(--gold);
+  }
+
+  .nav-link {
+    @apply font-[Jost] text-[10px] font-medium uppercase tracking-[0.28em] transition-colors duration-500;
+  }
+
+  .section-divider {
+    @apply w-12 h-px my-10;
+    background-color: var(--gold);
+  }
+
+  /* Fix 1 (P1): Larger, more authoritative CTAs */
+  .gold-btn {
+    @apply inline-flex items-center justify-center px-10 py-4 text-[10px] font-medium uppercase tracking-[0.3em] transition-all duration-500;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+  }
+  .gold-btn:hover {
+    background-color: var(--gold);
+    color: oklch(0.08 0 0);
+  }
+
+  .gold-btn-filled {
+    @apply inline-flex items-center justify-center px-10 py-4 text-[10px] font-medium uppercase tracking-[0.3em] transition-all duration-500;
+    background-color: var(--gold);
+    color: oklch(0.08 0 0);
+    font-family: 'Jost', sans-serif;
+    border: 1px solid var(--gold);
+  }
+  .gold-btn-filled:hover {
+    background-color: transparent;
+    color: var(--gold);
+  }
+
+  /* Fix 0 (P0): Page hero is now a dramatic left-aligned editorial statement */
+  .page-hero {
+    @apply relative overflow-hidden;
+    /* Generous vertical breathing room */
+    padding-top: clamp(7rem, 14vw, 14rem);
+    padding-bottom: clamp(5rem, 10vw, 10rem);
+    background-color: oklch(var(--background));
+    border-bottom: 1px solid oklch(var(--border));
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 md:px-12 lg:px-16;
+  }
+
+  /* Fix 1 (P1): Section display headings — genuinely large */
+  .section-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+  }
+}
